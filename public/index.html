@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ZakoGam — случайный спек</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="vendor/vue.global.prod.js"></script>
+</head>
+<body>
+  <div id="app">
+    <header class="site-header">
+      <div class="logo">Zako<span>Gam</span></div>
+      <div class="tagline">случайный спек — судьба решает за тебя</div>
+    </header>
+
+    <nav class="tabs" role="tablist">
+      <button
+        v-for="game in games"
+        :key="game.slug"
+        class="tab"
+        role="tab"
+        :class="{ active: current && current.slug === game.slug }"
+        :style="tabStyle(game)"
+        @click="selectGame(game)"
+      >
+        {{ game.name }}
+      </button>
+    </nav>
+
+    <main class="card" v-if="current" :key="current.slug">
+      <h1 class="game-title">{{ current.name }}</h1>
+
+      <div class="roulette-wrap">
+        <div class="roulette" ref="rouletteEl" :class="{ spinning: spinning, idle: !spinning }">
+          <div class="pointer"></div>
+          <div class="reel" :style="reelStyle">
+            <div
+              v-for="(s, i) in reelItems"
+              :key="i"
+              class="reel-item"
+              :class="{ winner: !spinning && i === winnerIndex }"
+            >
+              <span class="spec-name">{{ s.name }}</span>
+            </div>
+          </div>
+          <div class="edge left"></div>
+          <div class="edge right"></div>
+        </div>
+      </div>
+
+      <div class="result" v-if="winner && !spinning">
+        <div class="result-label">Твоя судьба:</div>
+        <div class="result-spec">{{ winner.name }}</div>
+      </div>
+
+      <button class="roll-btn" :disabled="spinning" @click="roll">
+        <span v-if="spinning">Крутим...</span>
+        <span v-else>🎲 Выбрать случайный спек</span>
+      </button>
+    </main>
+
+    <footer class="site-footer">
+      ZakoGam © 2026
+    </footer>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>

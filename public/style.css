@@ -1,0 +1,295 @@
+:root {
+  --bg: #0b0d13;
+  --panel: #141826;
+  --panel-2: #1a1f31;
+  --border: #2a3149;
+  --text: #e8ecf6;
+  --muted: #8a93ad;
+  --accent: #8b5cf6;
+  --accent-2: #22d3ee;
+  --gold: #fbbf24;
+}
+
+* { box-sizing: border-box; }
+
+html, body {
+  margin: 0;
+  padding: 0;
+  min-height: 100%;
+}
+
+body {
+  background:
+    radial-gradient(1200px 600px at 80% -10%, rgba(139, 92, 246, 0.18), transparent 60%),
+    radial-gradient(900px 500px at 10% 110%, rgba(34, 211, 238, 0.12), transparent 60%),
+    var(--bg);
+  color: var(--text);
+  font-family: "Segoe UI", "Inter", system-ui, sans-serif;
+  display: flex;
+  justify-content: center;
+}
+
+#app {
+  width: 100%;
+  max-width: 860px;
+  padding: 32px 20px 24px;
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+
+/* ---------- header ---------- */
+.site-header {
+  text-align: center;
+  margin-bottom: 28px;
+}
+
+.logo {
+  font-size: 42px;
+  font-weight: 800;
+  letter-spacing: 1px;
+}
+
+.logo span {
+  background: linear-gradient(90deg, var(--accent), var(--accent-2));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.tagline {
+  margin-top: 6px;
+  color: var(--muted);
+  font-size: 15px;
+}
+
+/* ---------- tabs ---------- */
+.tabs {
+  display: flex;
+  gap: 10px;
+  justify-content: center;
+  flex-wrap: wrap;
+  margin-bottom: 22px;
+}
+
+.tab {
+  appearance: none;
+  border: 1px solid var(--border);
+  background: var(--panel);
+  color: var(--text);
+  padding: 12px 22px;
+  border-radius: 14px;
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: transform 0.15s ease, box-shadow 0.25s ease, background 0.25s ease, border-color 0.25s ease;
+}
+
+.tab:hover {
+  transform: translateY(-2px);
+  border-color: rgba(139, 92, 246, 0.6);
+}
+
+.tab.active {
+  background: linear-gradient(135deg, rgba(139, 92, 246, 0.25), rgba(34, 211, 238, 0.15));
+  border-color: var(--accent);
+  box-shadow: 0 0 18px rgba(139, 92, 246, 0.35);
+}
+
+/* ---------- card ---------- */
+.card {
+  background: linear-gradient(180deg, var(--panel-2), var(--panel));
+  border: 1px solid var(--border);
+  border-radius: 22px;
+  padding: 28px 26px 26px;
+  box-shadow: 0 18px 50px rgba(0, 0, 0, 0.45);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  animation: cardIn 0.35s ease;
+}
+
+@keyframes cardIn {
+  from { opacity: 0; transform: translateY(10px) scale(0.985); }
+  to   { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+.game-title {
+  margin: 0 0 18px;
+  font-size: 24px;
+  font-weight: 700;
+  color: var(--text);
+  text-align: center;
+}
+
+/* ---------- roulette ---------- */
+.roulette-wrap {
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  margin-bottom: 20px;
+}
+
+.roulette {
+  position: relative;
+  width: min(560px, 100%);
+  height: 96px;
+  border-radius: 18px;
+  background: #10141f;
+  border: 1px solid var(--border);
+  overflow: hidden;
+  transition: box-shadow 0.4s ease;
+}
+
+.roulette.spinning {
+  box-shadow: 0 0 0 2px rgba(139, 92, 246, 0.35), 0 0 30px rgba(139, 92, 246, 0.25) inset;
+}
+
+.pointer {
+  position: absolute;
+  left: 50%;
+  top: 0;
+  transform: translateX(-50%);
+  width: 3px;
+  height: 100%;
+  background: linear-gradient(180deg, var(--gold), transparent);
+  box-shadow: 0 0 12px rgba(251, 191, 36, 0.8);
+  z-index: 3;
+}
+
+.reel {
+  position: absolute;
+  top: 0;
+  left: 0;
+  height: 100%;
+  display: flex;
+  will-change: transform;
+}
+
+.reel-item {
+  flex: 0 0 auto;
+  width: 150px;
+  height: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  border-right: 1px solid rgba(255, 255, 255, 0.06);
+  background: linear-gradient(180deg, rgba(139, 92, 246, 0.10), rgba(34, 211, 238, 0.05));
+}
+
+.reel-item .spec-name {
+  font-size: 22px;
+  font-weight: 700;
+  color: var(--text);
+  text-align: center;
+  padding: 0 8px;
+}
+
+.reel-item.ghost .spec-name {
+  color: var(--muted);
+  font-weight: 400;
+}
+
+.reel-item.winner {
+  background: linear-gradient(180deg, rgba(251, 191, 36, 0.25), rgba(251, 191, 36, 0.08));
+}
+
+.reel-item.winner .spec-name {
+  color: var(--gold);
+  text-shadow: 0 0 14px rgba(251, 191, 36, 0.6);
+}
+
+.edge {
+  position: absolute;
+  top: 0;
+  height: 100%;
+  width: 60px;
+  z-index: 2;
+  pointer-events: none;
+}
+
+.edge.left  { left: 0;  background: linear-gradient(90deg,  #10141f, transparent); }
+.edge.right { right: 0; background: linear-gradient(-90deg, #10141f, transparent); }
+
+/* ---------- result ---------- */
+.result {
+  text-align: center;
+  margin: 4px 0 18px;
+  animation: pop 0.45s cubic-bezier(0.2, 1.4, 0.4, 1);
+}
+
+.result-label {
+  color: var(--muted);
+  font-size: 14px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+}
+
+.result-spec {
+  margin-top: 4px;
+  font-size: 44px;
+  font-weight: 800;
+  background: linear-gradient(90deg, var(--gold), var(--accent-2));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+@keyframes pop {
+  0%   { transform: scale(0.6); opacity: 0; }
+  100% { transform: scale(1);   opacity: 1; }
+}
+
+/* ---------- roll button ---------- */
+.roll-btn {
+  appearance: none;
+  border: none;
+  cursor: pointer;
+  padding: 15px 38px;
+  font-size: 17px;
+  font-weight: 700;
+  color: #fff;
+  border-radius: 16px;
+  background: linear-gradient(135deg, var(--accent), #6d28d9);
+  box-shadow: 0 10px 24px rgba(139, 92, 246, 0.4);
+  transition: transform 0.15s ease, box-shadow 0.25s ease, filter 0.2s ease;
+}
+
+.roll-btn:hover:not(:disabled) {
+  transform: translateY(-2px);
+  box-shadow: 0 14px 30px rgba(139, 92, 246, 0.55);
+  filter: brightness(1.08);
+}
+
+.roll-btn:active:not(:disabled) {
+  transform: translateY(0);
+}
+
+.roll-btn:disabled {
+  cursor: not-allowed;
+  filter: saturate(0.4) brightness(0.7);
+}
+
+/* ---------- footer ---------- */
+.site-footer {
+  margin-top: auto;
+  padding-top: 28px;
+  text-align: center;
+  color: var(--muted);
+  font-size: 13px;
+}
+
+.site-footer code {
+  background: var(--panel);
+  border: 1px solid var(--border);
+  padding: 2px 7px;
+  border-radius: 6px;
+}
+
+/* ---------- responsive ---------- */
+@media (max-width: 560px) {
+  .reel-item { width: 120px; }
+  .reel-item .spec-name { font-size: 18px; }
+  .result-spec { font-size: 34px; }
+  .logo { font-size: 32px; }
+}

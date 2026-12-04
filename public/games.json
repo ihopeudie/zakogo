@@ -1,0 +1,69 @@
+[
+  {
+    "slug": "diablo3",
+    "name": "Diablo 3",
+    "color": "#c1121f",
+    "specs": [
+      { "name": "Barbarian" },
+      { "name": "Crusader" },
+      { "name": "Demon Hunter" },
+      { "name": "Monk" },
+      { "name": "Necromancer" },
+      { "name": "Witch Doctor" },
+      { "name": "Wizard" }
+    ]
+  },
+  {
+    "slug": "lineage2-c1",
+    "name": "Lineage 2 C1",
+    "color": "#3b6fb6",
+    "specs": [
+      { "name": "Dark Elf Abyss Walker" },
+      { "name": "Dark Elf Bladedancer" },
+      { "name": "Dark Elf Phantom Ranger" },
+      { "name": "Dark Elf Phantom Summoner" },
+      { "name": "Dark Elf Shillien Elder" },
+      { "name": "Dark Elf Shillien Knight" },
+      { "name": "Dark Elf Shillien Sage" },
+      { "name": "Dwarf Bounty Hunter" },
+      { "name": "Dwarf Warsmith" },
+      { "name": "Elf Elder" },
+      { "name": "Elf Elemental Summoner" },
+      { "name": "Elf Plains Walker" },
+      { "name": "Elf Silver Ranger" },
+      { "name": "Elf Spellsinger" },
+      { "name": "Elf Sword Singer" },
+      { "name": "Elf Temple Knight" },
+      { "name": "Human Bishop" },
+      { "name": "Human Dark Avenger" },
+      { "name": "Human Gladiator" },
+      { "name": "Human Hawkeye" },
+      { "name": "Human Necromancer" },
+      { "name": "Human Paladin" },
+      { "name": "Human Prophet" },
+      { "name": "Human Sorcerer" },
+      { "name": "Human Treasure Hunter" },
+      { "name": "Human Warlord" },
+      { "name": "Orc Destroyer" },
+      { "name": "Orc Overlord" },
+      { "name": "Orc Tyrant" },
+      { "name": "Orc Warcryer" }
+    ]
+  },
+  {
+    "slug": "wow-classic",
+    "name": "WoW Classic",
+    "color": "#b8860b",
+    "specs": [
+      { "name": "Druid" },
+      { "name": "Hunter" },
+      { "name": "Mage" },
+      { "name": "Paladin" },
+      { "name": "Priest" },
+      { "name": "Rogue" },
+      { "name": "Shaman" },
+      { "name": "Warlock" },
+      { "name": "Warrior" }
+    ]
+  }
+]
